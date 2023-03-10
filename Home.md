@@ -18,7 +18,7 @@ void loop() {
 }
 ```
 
-* **실습 결과**
+* **실습 결과**   
 https://user-images.githubusercontent.com/56966606/224246496-102febcd-20de-4207-82f1-182caf3006ee.mp4
 
 * **문제 직면과 해결 과정**
