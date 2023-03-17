@@ -18,8 +18,7 @@ void loop() {
 }
 ```
 
-* **실습 결과**   
-https://user-images.githubusercontent.com/56966606/224246496-102febcd-20de-4207-82f1-182caf3006ee.mp4
+* **[실습 결과 영상 보러가기](https://user-images.githubusercontent.com/56966606/224246496-102febcd-20de-4207-82f1-182caf3006ee.mp4)**
 
 * **문제 직면과 해결 과정**
 1. ``` int ledpin = 2;```를 통해서 접근할 내부 LED핀의 핀번호를 가져오려해야 근본적으로 핀을 제어할 수 있다.
@@ -28,5 +27,10 @@ https://user-images.githubusercontent.com/56966606/224246496-102febcd-20de-4207-
 
 # 스마트디바이스 실습 3주차
 
+* MPU(Microprocessor Unit) : 마이크로프로세서를 가진 반도체 칩으로, 주로 단일 응용 프로그램을 실행하기 위한 범용 컴퓨팅 기기.
 
+* MCU(Microcontroller Unit) : MPU와 비슷하지만 내장된 주변장치(디지털 입/출력, 타이머, ADC. 시리얼 통신 등)와 함께 작은 임베디드 시스템에 사용된다.
 
+* Soc(System on a Chip) : 하나의 칩 안에 CPU, 주변장치, 메모리, 네트워크 인터페이스 등의 여러 하드웨어 시스템을 통합한 솔루션. 모바일 기기나 iot장치 등의 임베디드 시스템에서 사용된다.
+
+* AP(Application Processor) : 모바일 기기나 테블릿 PC같은 멀티미디어 장치에서 사용되는 프로세서. 주로 다양한 응용 프로그램을 실행하기 위한 범용 컴퓨터 기기.
