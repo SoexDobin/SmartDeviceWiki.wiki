@@ -36,5 +36,5 @@ void loop() {
 
 * AP(Application Processor) : 모바일 기기나 테블릿 PC같은 멀티미디어 장치에서 사용되는 프로세서. 주로 다양한 응용 프로그램을 실행하기 위한 범용 컴퓨터 기기.
 
-### ESP32 보드 구성
-![image](https://user-images.githubusercontent.com/56966606/225826329-4d8e427d-6c84-4ed9-a0a7-b4f689889aaf.png)
+### ESP32 보드 핀맵 구성
+![image](https://user-images.githubusercontent.com/56966606/225838152-f85aa458-65e1-4e07-a48f-7025eadfca6f.png)
