@@ -26,5 +26,7 @@ https://user-images.githubusercontent.com/56966606/224246496-102febcd-20de-4207-
 
 2. ```digitalWrite()``` 함수에서 인수 "HIGH"과 "LOW"는 전압을 주는 세기를 나타낸다. LOW로만 설정할 경우 연결이 되어있어도 절대로 점등되지 않는다.
 
+# 스마트디바이스 실습 3주차
+
 
 
