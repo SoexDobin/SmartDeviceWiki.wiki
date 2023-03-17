@@ -37,4 +37,30 @@ void loop() {
 * AP(Application Processor) : 모바일 기기나 테블릿 PC같은 멀티미디어 장치에서 사용되는 프로세서. 주로 다양한 응용 프로그램을 실행하기 위한 범용 컴퓨터 기기.
 
 ### ESP32 보드 핀맵 구성
-![image](https://user-images.githubusercontent.com/56966606/225838152-f85aa458-65e1-4e07-a48f-7025eadfca6f.png)
+![image](https://user-images.githubusercontent.com/56966606/225850157-7bba9518-b29e-4c9b-9795-b751dfe327bf.png)
+
+### [실습] 외부 LED 점등하기
+```
+int ledpin = 22;
+
+void setup() {
+  pinMode(ledpin, OUTPUT);
+}
+
+void loop() {
+
+  digitalWrite(ledpin, HIGH);
+  delay(300);
+  digitalWrite(ledpin, LOW);
+  delay(200);
+}
+```
+
+* **[실습 결과 영상 보러가기](https://user-images.githubusercontent.com/56966606/225850865-e7212a49-928b-41b4-bb78-438989da8a98.mp4)**
+
+* **문제 직면과 해결 과정**
+
+1. 
+
+
+
