@@ -10,9 +10,9 @@ void setup() {
 
 void loop() {
 
-  digitalWrite(ledpin, HIGH); // esp32에 전압 주기
+  digitalWrite(ledpin, HIGH); // esp32에 5v 전압 주기
   delay(1000);
-  digitalWrite(ledpin, LOW); // esp32에 전압 주지 않기
+  digitalWrite(ledpin, LOW); // esp32에 0v 전압 주지 않기
   delay(2000);
 }
 ```
