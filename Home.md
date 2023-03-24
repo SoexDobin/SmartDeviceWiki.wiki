@@ -72,6 +72,36 @@ void loop() {
 
 ### 실습 유의점 
 *  LED를 직렬 연결하면 한 개의 제어 핀으로 여러 개의 LED를 제어할 수 있습니다. 여러 개의 LED가 일렬로 연결되어 있기 때문에, 제어 신호가 각 LED에 차례로 전달한다. 또한, LED를 직렬 연결할 때는 각 LED에 일정한 전압과 전류를 공급해야 합니다. 따라서, 전체 전압과 전류를 측정하고, 각각의 LED에 맞는 저항을 선택할 수 있다. 따라서 회로를 단순화하고, 제어 핀의 수를 줄이기 위함이다.
+
 * 자항을 330에서 120옴으로 변경시 일어나는 점 : 옴 수가 작아 질 수록 전달되는 전류량이 많아지는데 이로인해 공급받을 수 있는 도체릐 전력량이 초과되어 수명이 극도로 줄어들거나 파손될 수 있는 위험이 있다.
 
 ### [실습] 외부 LED 2개 점등하기
+```
+int ledRed = 23;
+int ledGreen = 22;
+
+void setup() {
+  pinMode(ledRed, OUTPUT);
+  pinMode(ledGreen, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(ledRed, HIGH);
+  digitalWrite(ledGreen, HIGH);
+  delay(300);
+  digitalWrite(ledRed, LOW);
+  digitalWrite(ledGreen, LOW);
+  delay(200);
+}
+```
+
+* **[실습 결과 영상 보러가기](https://user-images.githubusercontent.com/56966606/227450482-cc1ddd2c-7eea-472e-9d8d-85426b6baab6.mp4)**
+
+* **문제 직면과 해결 과정**
+
+1. LED를 2개를 점등 해야 하기에 저항을 2개를 사용해야 하는데 1개의 저항만을 사용하려 제어 하려했던 점이 문제가 되었다.
+**해결 과정**
+   - 먼저 mm점퍼선으로 Ground를 제어할 브레드 보드로 가져오기.
+   - 저항 두개를 각각의 빨강LED, 초록 LED -극과 그라운드와 연결해주어 해결했다.
+
+
