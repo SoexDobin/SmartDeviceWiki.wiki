@@ -66,14 +66,14 @@ void loop() {
 
 * GPIO(General Purpose Input/Output) : 일반적인 마이크로 컨트롤러&프로세서에서 입/출력을 위한 디지털 핀. 이 GPIO를 통해 외부장치와 입력출력을 하고 컴포넌트 제어, 읽어오기를 가능케 한다.
 
-* 직렬 연결 : 비트(Bit)를 한번에 하나씩 전송하는 방식. 데이터 전송이 느리지만 송할 데이터의 수가 적고, 케이블의 길이가 길어지는 경우에 유리합니다. 예를 들어, USB 케이블은 직렬 전송 방식을 사용합니다.
+* 직렬 연결 : 비트(Bit)를 한번에 하나씩 전송하는 방식. 데이터 전송이 느리지만 송출할 데이터의 수가 적고, 케이블의 길이가 길어지는 경우에 유리합니다. 예를 들어, USB 케이블은 직렬 전송 방식을 사용합니다.
 
 * 저항 : 도체에서 전류의 흐름을 방해하는 정도를 나타내는 물리량.
 
 ### 실습 유의점 
 *  LED를 직렬 연결하면 한 개의 제어 핀으로 여러 개의 LED를 제어할 수 있습니다. 여러 개의 LED가 일렬로 연결되어 있기 때문에, 제어 신호가 각 LED에 차례로 전달한다. 또한, LED를 직렬 연결할 때는 각 LED에 일정한 전압과 전류를 공급해야 합니다. 따라서, 전체 전압과 전류를 측정하고, 각각의 LED에 맞는 저항을 선택할 수 있다. 따라서 회로를 단순화하고, 제어 핀의 수를 줄이기 위함이다.
 
-* 자항을 330에서 120옴으로 변경시 일어나는 점 : 옴 수가 작아 질 수록 전달되는 전류량이 많아지는데 이로인해 공급받을 수 있는 도체릐 전력량이 초과되어 수명이 극도로 줄어들거나 파손될 수 있는 위험이 있다.
+* 자항을 330에서 120옴으로 변경시 일어나는 점 : 옴 수가 작아 질 수록 전달되는 전류량이 많아지는데 이로인해 공급받을 수 있는 도체의 전력량이 초과되어 수명이 극도로 줄어들거나 파손될 수 있는 위험이 있다.
 
 ### [실습] 외부 LED 2개 점등하기
 ```
@@ -105,3 +105,76 @@ void loop() {
    - 저항 두개를 각각의 빨강LED, 초록 LED -극과 그라운드와 연결해주어 해결했다.
 
 
+# 스마트디바이스 실습 5주차
+
+* Vcc: 회로에 공급되는 전압의 양의 극. "Vcc"는 "voltage at collector"의 준말로, BJT(양자극장 트랜지스터)에서 콜렉터로 공급되는 전압. 하지만 일반적으로는 전원 공급 전압을 나타내는데 사용.
+* Dat: 데이터 전송을 위한 핀입니다. "Dat"는 "data"의 준말로, I2C 통신에서는 SDA(Serial Data) 핀으로, SPI 통신에서는 MOSI(Master Out Slave In) 핀으로 사용. 다른 프로토콜에서는 다른 핀 이름을 사용.
+* Gnd: 회로의 양극과 음극 사이의 전위차가 0V가 되는 지점으로, 전하를 받아들이는 접지. "Gnd"는 "ground"의 준말로, 회로에서 0V를 나타내는 핀.
+
+**실습에 사용될 센서**  
+* DHT11(Digital Humidity and Temperature Sensor) : 디지털 온/습도 센서, DHT11은 가장 저렴하게 구할 수 있는 DHT 시리즈 중 하나로, 온도 측정 범위는 0℃에서 50℃이며, 습도 측정 범위는 20%에서 80%이다. 출력 데이터는 디지털 신호로 40비트의 비트열 형태로 제공되며, 5V 전원과 3핀의 단순한 인터페이스를 가지고 있음.
+* LCD(Liquid Crystal Display) : 액정 디스플레이, LCD는 액정이 전기적인 영향을 받아 광학적으로 바뀌는 특성을 이용하여 문자나 그래픽 등을 표시가 가능. 
+
+### 실습 유의점
+### [실습1] DHT11 출력 
+```
+#include "DHT.h" // DHT 라이브러리 불러오기
+#define DHTPIN 13 // DHT11 센서의 데이터 핀을 아두이노의 13번 핀에 연결했다는 것을 설정
+#define DHTTYPE DHT11 // 사용할 DHT 센서의 타입을 DHT11로 설정
+DHT dht(DHTPIN, DHTTYPE); // DHT 라이브러리에서 제공하는 DHT 클래스 객체를 생성하고, DHT11 센서의 데이터 핀과 타입 정보를 전달
+
+void setup() {
+Serial.begin(9600);
+dht.begin();
+}
+
+void loop() {
+  Serial.print(F("Hum: "));
+  Serial.print(dht.readHumidity());
+  Serial.print(F(" % "));
+  Serial.print(F("Temp: "));
+  Serial.print(dht.readTemperature());
+  Serial.println(F(" *C "));
+  delay(2000);
+}
+```
+
+* **[실습1 결과]**   
+
+![hello](https://user-images.githubusercontent.com/56966606/229068808-6d1778c7-d4e0-4d4f-b075-8bc15cbe3313.jpg)
+
+### [실습2] LCD “Hello World” 출력
+```
+#include <LiquidCrystal_I2C.h>
+int lcdColumns = 16; // LCD 화면의 열(column) 개수를 설정합니다.
+int lcdRows = 2; // LCD 화면의 행(row) 개수를 설정합니다.
+LiquidCrystal_I2C lcd (0X27, lcdColumns, lcdRows); // LiquidCrystal_I2C 라이브러리에서 제공하는 LiquidCrystal_I2C 클래스 객체를 생성하고, I2C 주소(0X27)와 LCD 화면의 열과 행 정보를 전달합니다.
+
+void setup() {
+lcd.init();
+lcd.backlight();
+}
+
+void loop() {
+lcd.setCursor(0,0);
+lcd.print("Hello, World!");
+delay(1000);
+lcd.clear();
+
+lcd.setCursor(0,1);
+lcd.print("Hello, World!");
+delay(1000);
+lcd.clear();
+}
+```
+
+* **[실습2 결과 영상 보러가기](https://user-images.githubusercontent.com/56966606/229069970-1b49e97d-c6e3-42a7-8500-8524f0cfcf6a.mp4)**
+
+* **문제 직면과 해결 과정**
+1. 시리얼 모니터를 통해 온도, 습도 값을 구하려 했을 때 값이 NaN으로 뜨는 현상이 발생했다.
+**해결 과정**
+ - vcc와 gnd, dat 선을 esp32로부터 잘 따왔어야 하는데 핀이 한칸 씩 밀린게 탈이 났다.
+ - gnd <-> gnd, vcc <-> IO13, dat <-> 3v3
+2. LCD 연결 과정에서 라이브러리를 잘못 가져와 호환 문제로 구동이 안되었다.
+**해결 과정**
+ - 라이브러리를 가져오고 그 과정에서 라이브러리 안 요소를 잘 살펴보고 알맞은 함수를 가져와 사용하여 해결했다.
