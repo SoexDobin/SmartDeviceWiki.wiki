@@ -121,7 +121,8 @@ void loop() {
 #include "DHT.h" // DHT 라이브러리 불러오기
 #define DHTPIN 13 // DHT11 센서의 데이터 핀을 아두이노의 13번 핀에 연결했다는 것을 설정
 #define DHTTYPE DHT11 // 사용할 DHT 센서의 타입을 DHT11로 설정
-DHT dht(DHTPIN, DHTTYPE); // DHT 라이브러리에서 제공하는 DHT 클래스 객체를 생성하고, DHT11 센서의 데이터 핀과 타입 정보를 전달
+DHT dht(DHTPIN, DHTTYPE); 
+// DHT 라이브러리에서 제공하는 DHT 클래스 객체를 생성하고, DHT11 센서의 데이터 핀과 타입 정보를 전달
 
 void setup() {
 Serial.begin(9600);
@@ -148,7 +149,8 @@ void loop() {
 #include <LiquidCrystal_I2C.h>
 int lcdColumns = 16; // LCD 화면의 열(column) 개수를 설정합니다.
 int lcdRows = 2; // LCD 화면의 행(row) 개수를 설정합니다.
-LiquidCrystal_I2C lcd (0X27, lcdColumns, lcdRows); // LiquidCrystal_I2C 라이브러리에서 제공하는 LiquidCrystal_I2C 클래스 객체를 생성하고, I2C 주소(0X27)와 LCD 화면의 열과 행 정보를 전달합니다.
+LiquidCrystal_I2C lcd (0X27, lcdColumns, lcdRows); 
+// LiquidCrystal_I2C 라이브러리에서 제공하는 LiquidCrystal_I2C 클래스 객체를 생성하고, I2C 주소(0X27)와 LCD 화면의 열과 행 정보를 전달합니다.
 
 void setup() {
 lcd.init();
