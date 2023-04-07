@@ -1,7 +1,7 @@
 # 스마트디바이스 실습 2주차
 
 ### [실습] 내부 LED 점등하기
-```
+```c
 int ledpin = 2; // 내부 핀 번호 담은 변수 생성 및 초기화
 
 void setup() {
@@ -40,7 +40,7 @@ void loop() {
 ![image](https://user-images.githubusercontent.com/56966606/225850157-7bba9518-b29e-4c9b-9795-b751dfe327bf.png)
 
 ### [실습] 외부 LED 점등하기
-```
+```c
 int ledpin = 22;
 
 void setup() {
@@ -76,7 +76,7 @@ void loop() {
 * 자항을 330에서 120옴으로 변경시 일어나는 점 : 옴 수가 작아 질 수록 전달되는 전류량이 많아지는데 이로인해 공급받을 수 있는 도체의 전력량이 초과되어 수명이 극도로 줄어들거나 파손될 수 있는 위험이 있다.
 
 ### [실습] 외부 LED 2개 점등하기
-```
+```c
 int ledRed = 23;
 int ledGreen = 22;
 
@@ -117,7 +117,7 @@ void loop() {
 
 ### 실습 유의점
 ### [실습1] DHT11 출력 
-```
+```c
 #include "DHT.h" // DHT 라이브러리 불러오기
 #define DHTPIN 13 // DHT11 센서의 데이터 핀을 아두이노의 13번 핀에 연결했다는 것을 설정
 #define DHTTYPE DHT11 // 사용할 DHT 센서의 타입을 DHT11로 설정
@@ -145,7 +145,7 @@ void loop() {
 ![hello](https://user-images.githubusercontent.com/56966606/229068808-6d1778c7-d4e0-4d4f-b075-8bc15cbe3313.jpg)
 
 ### [실습2] LCD “Hello World” 출력
-```
+```c
 #include <LiquidCrystal_I2C.h>
 int lcdColumns = 16; // LCD 화면의 열(column) 개수를 설정합니다.
 int lcdRows = 2; // LCD 화면의 행(row) 개수를 설정합니다.
@@ -180,3 +180,7 @@ lcd.clear();
 2. LCD 연결 과정에서 라이브러리를 잘못 가져와 호환 문제로 구동이 안되었다.   
 **해결 과정**   
  - 라이브러리를 가져오고 그 과정에서 라이브러리 안 요소를 잘 살펴보고 알맞은 함수를 가져와 사용하여 해결했다.
+
+# 스마트디바이스 실습 6주차
+
+**I2C** 
