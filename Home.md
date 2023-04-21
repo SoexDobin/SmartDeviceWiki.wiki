@@ -268,8 +268,11 @@ void printValues() {
 * 
 
 ### 실습 준비
+* 본 실습은 연결 과정이 매우 중요한 실습
 * SerialBT.begin()을 통해 블루투스로 볼 exp32 이름 지정
 * 안드로이드 폰에 Serial Bluetooth Terminal 설치
+
+![KakaoTalk_20230421_164804234](https://user-images.githubusercontent.com/56966606/233577862-677e7a83-83cf-42e9-80f5-bdcb719d3cb0.jpg)
 
 ### [실습] 블루투스 클래식을 이용하여 외부 LED 점등
 ```c
