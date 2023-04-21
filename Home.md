@@ -360,7 +360,7 @@ void loop() {
 
 3. 정보창(사이드바) : 사이드 바에는 편집기 내에서 여러 유용한 도구를 제공합니다. 정보 및 디버그 콘솔을 볼 수 있습니다.
 
-### [실습] NodeRed "Hello Node-Red!" 디버그
+### [실습1] NodeRed "Hello Node-Red!" 디버그
 1. **팔레트에서 inject노드와 debug노드 가져오기**
 2. **inject노드와 debug노드 연결**
 
@@ -382,7 +382,13 @@ void loop() {
 ![image](https://user-images.githubusercontent.com/56966606/233593691-9ff57f67-b59f-44f4-bd54-646408475070.png)
 * 5번 과정
 
-### [실습] NodeRed dashboard 가져다 쓰기
+<br>
+
+---
+
+<br>
+
+### [실습2] NodeRed dashboard 가져다 쓰기
 
 1. **정보창 -> 팔렛트 관리 -> 검색창에 node-red-dashboard로 새 노드와 Ui 가져오기**
 
