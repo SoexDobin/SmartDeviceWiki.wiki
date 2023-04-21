@@ -163,6 +163,8 @@ void loop() {
 
 ![hello](https://user-images.githubusercontent.com/56966606/229068808-6d1778c7-d4e0-4d4f-b075-8bc15cbe3313.jpg)
 
+***
+
 ### [실습2] LCD “Hello World” 출력
 ```c
 #include <LiquidCrystal_I2C.h>
@@ -190,6 +192,8 @@ lcd.clear();
 ```
 
 * **[실습2 결과 영상 보러가기](https://user-images.githubusercontent.com/56966606/229069970-1b49e97d-c6e3-42a7-8500-8524f0cfcf6a.mp4)**
+
+***
 
 ### [실습3] DHT11를 사용하여 온습도를 LCD에 출력 
 ```c
@@ -273,7 +277,7 @@ void printValues() {
 * SerialBT.begin()을 통해 블루투스로 볼 exp32 이름 지정
 * 안드로이드 폰에 Serial Bluetooth Terminal 설치
 
-![KakaoTalk_20230421_164804234](https://user-images.githubusercontent.com/56966606/233577862-677e7a83-83cf-42e9-80f5-bdcb719d3cb0.jpg)
+![image](https://user-images.githubusercontent.com/56966606/233581148-65854bbb-89ea-46ce-baf1-25e98aff8dd2.png)
 
 ### [실습] 블루투스 클래식을 이용하여 외부 LED 점등
 ```c
