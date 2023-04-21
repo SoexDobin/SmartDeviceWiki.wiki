@@ -383,10 +383,16 @@ void loop() {
 * 5번 과정
 
 ### [실습] NodeRed dashboard 가져다 쓰기
-![image](https://user-images.githubusercontent.com/56966606/233596983-722112a7-35b1-4b1d-9225-460865752179.png)
+
 1. **정보창 -> 팔렛트 관리 -> 검색창에 node-red-dashboard로 새 노드와 Ui 가져오기**
 
 2. **slider & gauge 노드를 가져와 연결**
 
-3. **결과 화면**
+![image](https://user-images.githubusercontent.com/56966606/233598109-e96a2bc4-883a-4056-af51-8bf8268f744f.png)
+
+
+3. **정보창 dashboard로 결과 확인**
+
+![image](https://user-images.githubusercontent.com/56966606/233596983-722112a7-35b1-4b1d-9225-460865752179.png)
+
 $2b$08$Oatzz9Pv5rZahhTcdq70cOjyC7vrOekRUVL3KymM9UYz/jdz5Dspe
