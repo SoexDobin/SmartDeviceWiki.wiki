@@ -261,3 +261,68 @@ void printValues() {
 * 두개의 데이터 라인(SDA)와 클럭 라인(SCL)을 사용함
 * SDA(Serial Data) : 데이터의 전송과 수신을 위한 라인
 * SCL(Serial Clock) : SCL라인은 마스터 디바이스에서 생성되는 클럭 신호 데이터 전송 시간을 동기화 함
+
+### 블루투스
+* ESP32 Dev Module은 블루투스 장치를 기본 내장하고 있다. 
+* 내장된 블루투스는 라이브러리를 통하여 블루투스 2.0 클래식 또는 블루투스 4.0 BLE로 구분하여 사용 가능하다.
+* 
+
+### 실습 준비
+* SerialBT.begin()을 통해 블루투스로 볼 exp32 이름 지정
+* 안드로이드 폰에 Serial Bluetooth Terminal 설치
+
+### [실습] 블루투스 클래식을 이용하여 외부 LED 점등
+```c
+#include "BluetoothSerial.h"     // 아두이노 기본 블루투스 라이브러리 헤더 선언
+#if !defined(CONFIG_BT_ENABLED) || !defined(CONFIG_BLUEDROID_ENABLED)
+#error Bluetooth is not enabled! Please run `make menuconfig` to and enable it
+#endif
+BluetoothSerial SerialBT;        // SerialBT 선언
+#define LED2 22                    // GPIO22번에 연결
+void setup() {
+  Serial.begin(115200); //  더 빠른 연결을 위한 포트 115200 설정
+  SerialBT.begin("LED_JW");  // 블루투스 연결시 이름이 LED_JW 라고 나온다.
+  // 연결되면 시리얼 모니터에 출력된다.
+  pinMode(LED2, OUTPUT);         // LED 번호와 출력 설정
+}
+void loop() {
+  if (Serial.available()) {          // 데이터가 수신된다면
+    SerialBT.write(Serial.read());  // Serial.read()가 읽어온 데이터 값을 블루투스 앱에 출력한다.
+  }
+  if (SerialBT.available()) {        // SerialBT에 데이터가 수신된다면
+    char txt = SerialBT.read();      // txt에 수신된 데이터 값을 넣는다.
+    Serial.write(txt);               // txt에 저장된 데이터를 출력
+    if(txt == 'o'){                   // txt가 받은 값이 'o'
+    
+        digitalWrite(LED2, HIGH);    // LED를 점등
+    }
+    else if(txt == 'x'){              // txt가 받은 값이 'x'
+        digitalWrite(LED2, LOW);     // LED를 소등
+    }
+  }
+  delay(20);
+}
+```
+
+* **[실습3 결과 영상 보러가기](https://user-images.githubusercontent.com/56966606/233577377-b19ce1bd-5603-41fe-b671-c99d8d941977.mp4)**
+
+* **문제 직면과 해결 과정**
+1. 아이폰과 갤럭시의 운영체제 문제  
+**해결 과정**   
+   - 아이폰은 안드로이드폰과 다르게 블루투스2.0 클래식을 지원하지 않고 블루투스 4.0BLE만 지원함
+   - 아이폰 사용자인 나로 써는 기존 블루투스 클래식 라이브러리를 가진 코드로는 제어가 불가능했다.
+   - 그래서 안드로이드 핸드폰을 통해 터미널 및 디바이스 제어를 실시함
+
+2. 라이브러리 문제
+**해결 과정**   
+   - 아두이노에 있는 기본 BlutoothSerial 클래스를 모른체 아이폰 전용 BLE 라이브러리를 가지고 실험해봄
+   - 인증된 사례가 적고 구동 방법에 큰 어려움을 겪어 안드로이드로 다시 하기로 결정함
+
+<br>
+
+---
+
+<br>
+
+
+
