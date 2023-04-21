@@ -116,6 +116,8 @@ void loop() {
 * LCD(Liquid Crystal Display) : 액정 디스플레이, LCD는 액정이 전기적인 영향을 받아 광학적으로 바뀌는 특성을 이용하여 문자나 그래픽 등을 표시가 가능. 
 
 ### 실습 유의점
+* 각 DHT11, LCD 센서들이 필요한 핀들을 따서 잘 연결 할 것.
+
 ### [실습1] DHT11 출력 
 ```c
 #include "DHT.h" // DHT 라이브러리 불러오기
@@ -172,6 +174,45 @@ lcd.clear();
 
 * **[실습2 결과 영상 보러가기](https://user-images.githubusercontent.com/56966606/229069970-1b49e97d-c6e3-42a7-8500-8524f0cfcf6a.mp4)**
 
+### [실습3] DHT11를 사용하여 온습도를 LCD에 출력 
+```c
+#include "DHT.h"
+#define DHTPIN13
+#define DHTTYPE, DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+#include <LiquidCrystal_I2C.h>
+#include <Wire.h>
+unsigned long delaytime;
+
+void setup() {
+  Seial.begin(9600);
+  lcd.init();
+  lcd.backlight();
+  dht.begin();
+}
+
+void loop() {
+  delay(1000);
+  printValues();
+}
+
+void printValues() {
+  lcd.setCursor(0, 0);
+  lcd.print(F("Hum : "));
+  lcd.print(dht.readHumidity());
+  lcd.print(F(" %"));
+  lcd.setCursor(0,1);
+  lcd.print(F("Temp: "));
+  lcd.print(dht.readTemperature());
+  lcd.print(F(" *C"));
+  delay(2000);
+  lcd.clear();
+}
+```
+
+* **[실습3 결과 영상 보러가기](https://user-images.githubusercontent.com/56966606/233547304-d4b9bf60-6eff-4da1-ac85-c22fbb6b4a54.mp4)**
+
 * **문제 직면과 해결 과정**
 1. 시리얼 모니터를 통해 온도, 습도 값을 구하려 했을 때 값이 NaN으로 뜨는 현상이 발생했다.   
 **해결 과정**   
@@ -180,6 +221,13 @@ lcd.clear();
 2. LCD 연결 과정에서 라이브러리를 잘못 가져와 호환 문제로 구동이 안되었다.   
 **해결 과정**   
  - 라이브러리를 가져오고 그 과정에서 라이브러리 안 요소를 잘 살펴보고 알맞은 함수를 가져와 사용하여 해결했다.
+3. 실습 3번을 통해 코드와 선 연결은 잘 된 것을 확인했는데 LCD에 아무 것도 안 뜨는 현상이 발생했다.
+**해결 과정**   
+ - 아두이노 IDE 최신버전 다운로드
+ - TS 자료에 참고하여 호환 라이브러리 다운로드 및 라이브러리 최신화
+ - 핀 확인 및 재 정렬과 DHT11 센서 교체
+ + 위 과정을 거쳤음에도 안되다가 잘 작동되는 현상이 발생.
+ + 센서 문제 이외에는 정답이 없다 판단하고 해결 과정으로써 마무리 했다.
 
 # 스마트디바이스 실습 6주차
 
