@@ -429,6 +429,12 @@ void loop() {
  허나 이런 좋은 점도 있다면 안 그래도 복잡한 서버 프로그래밍과 IOT 데이터를 합쳐서 사용 가능한 이 복잡한 방식을 어떻게 풀어 나갈지 걱정이 되면서 기대가 된다.   
  공부해 가면서 더 많은 이해가 필요할 것 같다.
 
+<br>
+
+---
+
+<br>
+
 # 🐝스마트디바이스 실습 9주차
 
 * **HTTP(HyperTextTransferProtocol) : 인터넷에서 데이터를 주고받기 위해 사용되는 프로토콜**
@@ -451,3 +457,63 @@ void loop() {
 * 일처리나 문제처리에 있어 각 파트를 나누어서(ex. 스크립트 파트, 회로 파트, 네트워크)<br>
  효율적으로 운영하고 문제 해결 방식의 복잡성을 최소화 해야한다.
 * ThingSpeak 데이터 전송시 ```delay = 15000``` 설정할 것 무료 버전은 전송 속도가 많이 느림
+* Mathworks에서 배포하는 ThingSpeak 라이브러리 적용 할 것
+
+### [실습] 
+```c
+#include "ThingSpeak.h"
+#include <WiFi.h>
+
+WiFiClient client;
+const char* MY_SSID = " /// "; // 연결된 네트워크 이름
+const char* MY_PWD = " /// "; // 연결된 네트워크 비밀번호
+
+unsigned long ch_ID = /// ;   // 채널 아이디
+const char* ch_Key = " /// "; // 채널 writeKey
+
+void setup() {
+  Serial.begin(115200);
+  delay(10);
+  initWiFi(); // 초기화
+  ThingSpeak.begin(client); // 
+}
+
+void loop() { // 임의의 값 보내기
+  Serial.println("in");
+  int i;
+  for (i = 0; i < 4; ++i){
+    ThingSpeak.writeField(ch_ID, 1, i, ch_Key);
+    delay(15000); // 많은 데이터를 한번에 보낼 이유가 없기에 delay
+    Serial.println("update");
+  }
+}
+
+void initWiFi() {
+  WiFi.begin(MY_SSID, MY_PWD);
+  // 네트워크 연결 대기 
+  while(WiFi.status() != WL_CONNECTED) {  
+    delay(500);
+    Serial.println(".");
+  }
+}
+```
+
+* **문제 직면과 해결 과정**
+1. write Key를 사용 해야 하는데 read Key를 사용하여 인식이 안됨 
+**해결 과정**   
+   - read Key는 채널의 내용을 읽어 올때 필요함으로 현재 사용할 필요가 없다.   
+   - 현재 상황은 네트워크에 연결해 ThingSpeak의 채널 내용을 수정,변경함으로 write key를 사용해야 한다.
+2. 일부 네트워크에서 접속이 안됨
+**해결 과정**   
+   - 개인용 핫스팟을 이용하여 연결하였다.
+   - 공용 와이파이 나 일부 AP의 경우 보안 문제인지는 모르겠지만 제한되는 것으로 인지했다.
+### 로컬 내 시리얼 모니터로 실습결과 확인
+![시리얼](https://user-images.githubusercontent.com/56966606/235099841-d550f3a5-fafd-4a3b-a69a-d8e25b7a2ab1.jpg)
+### 네트워크로 연결된 채널 출력 결과 확인
+![결과](https://user-images.githubusercontent.com/56966606/235099851-8b60bc1f-72a8-4e60-b422-ae9623a75d15.jpg)
+
+<br>
+
+---
+
+<br>
