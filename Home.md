@@ -431,6 +431,11 @@ void loop() {
 
 # 🐝스마트디바이스 실습 9주차
 
+* **HTTP(HyperTextTransferProtocol) : 인터넷에서 데이터를 주고받기 위해 사용되는 프로토콜**
+  - 클라이언트-서버 모델을 기반으로 동작 웹브라우저는 HTTP요청을 웹서버는 HTTP응답을 반환
+* **HTTPS(HyperTextTransferProtocolSecure) : HTTP 프로토콜을 기반으로 하는 보안 프로토콜**
+  - SSL(Secure Sockets Layer) 또는 TLS(Transport Layer Security) 프로토콜을 사용하여 통신을 암호화하고, 데이터의 안정성과 보안성을 확보
+
 ### **ThingSpeak : 온라인 호스팅 IOT플랫폼**
 * 데이터를 처리 후 사용자들과 공유 가능한 플랫폼
 * MathWorks에서 개발하였으며 오픈 소스로 제공되어 IOT 애플리케이션 개발에 도움을 줌
