@@ -459,7 +459,10 @@ void loop() {
 * ThingSpeak 데이터 전송시 ```delay = 15000``` 설정할 것 무료 버전은 전송 속도가 많이 느림
 * Mathworks에서 배포하는 ThingSpeak 라이브러리 적용 할 것
 
-### [실습] 
+### 실습전 ThingSpeak채널 개설
+![image](https://user-images.githubusercontent.com/56966606/235101606-992413de-192d-4937-9ec0-3794c53187d1.png)
+
+### [실습] ThingSpeak 네트워크 통신하
 ```c
 #include "ThingSpeak.h"
 #include <WiFi.h>
