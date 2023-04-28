@@ -433,8 +433,13 @@ void loop() {
 
 * **HTTP(HyperTextTransferProtocol) : 인터넷에서 데이터를 주고받기 위해 사용되는 프로토콜**
   - 클라이언트-서버 모델을 기반으로 동작 웹브라우저는 HTTP요청을 웹서버는 HTTP응답을 반환
+  - Get(), Post() 메서드를 통해 데이터를 주고 받음
 * **HTTPS(HyperTextTransferProtocolSecure) : HTTP 프로토콜을 기반으로 하는 보안 프로토콜**
   - SSL(Secure Sockets Layer) 또는 TLS(Transport Layer Security) 프로토콜을 사용하여 통신을 암호화하고, 데이터의 안정성과 보안성을 확보
+* **REST API(RepresentationStateTransferAPI) : 웹의 장점을 최대한 활용하여 네트워크 아키텍처를 구성하는 방법**
+  - REST API는 HTTP 프로토콜을 기반으로 하며, 데이터를 주고받는 API 디자인의 일종으로, 클라이언트와 서버 간의 통신을 위한 아키텍처 스타일
+  - 자원(URI)을 통해 데이터를 고유하게 식별하고, HTTP Method(GET, POST, PUT, DELETE 등)를 통해 자원에 대한 행위를 정의
+  - REST API는 HTTP Status Code를 통해 요청의 결과를 반환 & JSON, XML을 통해 데이터 주고받기도 가능
 
 ### **ThingSpeak : 온라인 호스팅 IOT플랫폼**
 * 데이터를 처리 후 사용자들과 공유 가능한 플랫폼
