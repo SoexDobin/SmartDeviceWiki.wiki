@@ -462,7 +462,7 @@ void loop() {
 ### 실습전 ThingSpeak채널 개설
 ![image](https://user-images.githubusercontent.com/56966606/235101606-992413de-192d-4937-9ec0-3794c53187d1.png)
 
-### [실습] ThingSpeak 네트워크 통신하
+### [실습] ThingSpeak 네트워크 통신하기
 ```c
 #include "ThingSpeak.h"
 #include <WiFi.h>
