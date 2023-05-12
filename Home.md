@@ -523,7 +523,7 @@ void initWiFi() {
 
 <br>
 
-# 🐝스마트디바이스 실습 11주차
+# 🐝스마트디바이스 실습 10주차
 
 ## Http 통신 프로토콜
 
@@ -531,6 +531,86 @@ void initWiFi() {
 2. HTTP POST 요청 : 클라이언트가 서버로 데이터를 전송하기 위해 사용됩니다. POST 요청은 데이터를 요청 본문에 첨부하여 서버에게 전송합니다. 주로 폼 데이터나 파일 업로드 등에 사용됩니다.
 3. HTTP PUT 요청 : 클라이언트가 서버에게 리소스를 생성 또는 갱신하기 위해 사용됩니다. PUT 요청은 요청 본문에 데이터를 첨부하여 서버에게 전송하며, 지정된 리소스를 대체합니다.
 4. HTTP DELETE 요청 : 클라이언트가 서버에게 특정 리소스를 삭제하도록 요청합니다.
+
+## [실습] ThingSpeak 채널에서 온도 습도 차트 띄우기
+```c
+#include <WiFi.h>
+#include <WiFiClient.h>
+#include <DHT.h>
+
+#define WIFI_SSID " /// " // 사용하고 있는 네트워크 id
+#define WIFI_PASSWORD " /// " // 네트워크 비밀번호
+
+#define DHT_PIN 23
+#define DHT_TYPE DHT11
+
+#define THINGSPEAK_SERVER " /// " // 자신의 thingspeak 통신 주소
+#define THINGSPEAK_API_KEY " /// " // 자신의 thingspeak API키 값
+#define THINGSPEAK_CHANNEL_ID " /// " //자신의 채널 아이디
+
+DHT dht(DHT_PIN, DHT_TYPE);
+
+WiFiClient client;
+
+void setup() {
+  Serial.begin(115200);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Connecting to WiFi...");
+  }
+
+  Serial.println("Connected to WiFi!");
+
+  dht.begin();
+}
+
+void loop() {
+  // dht11로 부터 온도와 습도 읽어오기
+  float temperature = dht.readTemperature(); 
+  float humidity = dht.readHumidity(); 
+
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.print(" °C, Humidity: ");
+  Serial.print(humidity);
+  Serial.println(" %");
+
+  if (client.connect(THINGSPEAK_SERVER, 80)) {
+    String data = String("field1=") + String(temperature) + "&field2=" + String(humidity);
+
+    // Thingspeak로 데이터 Post()
+    String request = String("POST /update HTTP/1.1\n") +
+                     "Host: " + String(THINGSPEAK_SERVER) + "\n" +
+                     "Connection: close\n" +
+                     "X-THINGSPEAKAPIKEY: " + String(THINGSPEAK_API_KEY) + "\n" +
+                     "Content-Type: application/x-www-form-urlencoded\n" +
+                     "Content-Length: " + String(data.length()) + "\n\n" +
+                     data;
+
+    client.print(request);
+
+    Serial.println(".");
+    delay(15000);
+    client.stop();
+  }
+  else {
+    Serial.println("연결 실패");
+  }
+
+  delay(5000);
+}
+```
+
+<br>
+
+---
+
+<br>
+
+# 🐝스마트디바이스 실습 11주차
 
 ## Node-Red에서 Flow의 개념
 * Node-RED에서 Flow는 작업 흐름을 나타내는 개념. Flow는 노드(Node)와 노드 간의 연결(링크)으로 구성되며, 데이터의 흐름을 표현하고 제어할 수 있는 시각적인 표현.
