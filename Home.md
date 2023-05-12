@@ -459,7 +459,7 @@ void loop() {
 * ThingSpeak 데이터 전송시 ```delay = 15000``` 설정할 것 무료 버전은 전송 속도가 많이 느림
 * Mathworks에서 배포하는 ThingSpeak 라이브러리 적용 할 것
 
-### 실습전 ThingSpeak채널 개설
+## [실습전] ThingSpeak채널 개설
 ![image](https://user-images.githubusercontent.com/56966606/235101606-992413de-192d-4937-9ec0-3794c53187d1.png)
 
 ### [실습] ThingSpeak 네트워크 통신하기
@@ -523,4 +523,46 @@ void initWiFi() {
 
 <br>
 
-# 🐝스마트디바이스 실습 10주차
+# 🐝스마트디바이스 실습 11주차
+
+## Http 통신 프로토콜
+
+1. HTTP GET 요청 : 클라이언트가 서버에게 리소스를 요청하기 위해 사용됩니다. URL에 데이터를 첨부하지 않고 서버로부터 정보를 받아오는 역할을 합니다.
+2. HTTP POST 요청 : 클라이언트가 서버로 데이터를 전송하기 위해 사용됩니다. POST 요청은 데이터를 요청 본문에 첨부하여 서버에게 전송합니다. 주로 폼 데이터나 파일 업로드 등에 사용됩니다.
+3. HTTP PUT 요청 : 클라이언트가 서버에게 리소스를 생성 또는 갱신하기 위해 사용됩니다. PUT 요청은 요청 본문에 데이터를 첨부하여 서버에게 전송하며, 지정된 리소스를 대체합니다.
+4. HTTP DELETE 요청 : 클라이언트가 서버에게 특정 리소스를 삭제하도록 요청합니다.
+
+## Node-Red에서 Flow의 개념
+* Node-RED에서 Flow는 작업 흐름을 나타내는 개념. Flow는 노드(Node)와 노드 간의 연결(링크)으로 구성되며, 데이터의 흐름을 표현하고 제어할 수 있는 시각적인 표현.
+* Node-RED는 시각적 프로그래밍 도구로, 웹 브라우저 상에서 흐름 기반 프로그래밍을 구성할 수 있는 환경을 제공.
+
+## 실습전 유의 사항
+* Debug 노드는 우리가 실행할 노드들의 결과를 확인할 콘솔 노드로 생각하면 된다.
+
+## [실습전] cmd로 Node-Red 실행
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/f595fbfc-fa2b-4f5b-8c69-09df52058917)
+
+## [실습] Node-Red를 통한 내 컴퓨터 ip 네트워크 통신
+
+#### 실습과정1. 1번 케이스의 노드들을 가져와 2번과 같이 연결 작업 실시
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/16f05058-6d19-491a-adf1-edad4dfc818b)
+
+#### 실습과정2. http In 노드의 URL 설정
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/28322530-6c9a-4227-90bd-b839d0ae0b5c)
+
+#### 실습과정3. function 노드의 코드로 msg.payload의 값을 temperature로 받아옴
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/d69907a1-66a8-4629-984f-23a68f38a5fb)
+
+#### 실습과정4. text 노드의 Label로 출력할 내용을 보기쉽게 정리하고, value가 msg.payload 설정되어 있는지 확인
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/fa3b036f-0d26-47ca-bcf6-494c8ade1df4)
+
+#### 실습과정5. cmd로 ```ipconfig```를 통해 자신의 네트워크 ip를 가져오고 아래와 같이 작성하여 자신의 Node-Red서버에 연결
+```{자신의ip}:1880/{http in}?{text}={text에 들어갈 임의의 temperature 실수 값}```
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/2a9a72cd-f314-4ca9-a5fa-792e597a7fd9)
+
+#### 실습과정6. 결과 값 확인
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/e7cfd114-4e6b-4d86-97a4-cc9512f60c07)
+
+
+
+
