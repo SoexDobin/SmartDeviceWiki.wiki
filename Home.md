@@ -604,6 +604,15 @@ void loop() {
 }
 ```
 
+## [실습 결과]
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/a4982901-b5d8-498c-a089-ceacc9e8fec0)
+
+* **문제 직면과 해결 과정**
+1. Field 2 Chart 가 습도 값을 안가져오는 에러가 발생함.
+**해결 과정**   
+   - 구글링을 통해서 아두이노 커뮤니티에서 업로드와 Thingspeak 사이트 최신화에 관하여 해결방안을 제시.
+   - 위의 모든 방법을 사용하고 Channel Setting을 통해 필드 파트도 재정리 하여 해결했다.
+
 <br>
 
 ---
