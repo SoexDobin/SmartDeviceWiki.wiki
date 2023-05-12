@@ -536,6 +536,10 @@ void initWiFi() {
 * Node-RED에서 Flow는 작업 흐름을 나타내는 개념. Flow는 노드(Node)와 노드 간의 연결(링크)으로 구성되며, 데이터의 흐름을 표현하고 제어할 수 있는 시각적인 표현.
 * Node-RED는 시각적 프로그래밍 도구로, 웹 브라우저 상에서 흐름 기반 프로그래밍을 구성할 수 있는 환경을 제공.
 
+## Node-Red에서 msg.payload
+* Node-RED에서 msg.payload는 메시지 객체(msg)의 속성 중 하나입니다. msg.payload는 주로 데이터를 담는 역할을 합니다.
+* Node-RED의 다양한 노드들은 msg.payload를 입력이나 출력으로 사용하여 데이터를 주고받을 수 있습니다. 그러므로 msg.payload를 이용하여 데이터를 조작하거나 다른 노드로 전달하여 흐름을 제어할 수 있습니다.
+
 ## 실습전 유의 사항
 * Debug 노드는 우리가 실행할 노드들의 결과를 확인할 콘솔 노드로 생각하면 된다.
 
@@ -564,8 +568,12 @@ void initWiFi() {
 ![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/e7cfd114-4e6b-4d86-97a4-cc9512f60c07)
 
 ![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/b9a3acad-11b0-4abe-9fa6-ba13172962f5)
-* Debug노드의 과저오 확인해주자.
+* Debug노드의 과정도 확인해주자.
 
-
+* **문제 직면과 해결 과정**
+1. 주소값만으로 인터넷에서 확인하려는 시도로 자신의 구성 요소를 제대로 파악하지 못했다.
+**해결 과정**   
+   - Node-Red에서의 결과 화면을 보기위해 DashBoard기능과 Debug 노드를 활용하는 법을 배웠다.
+   - Debug 노드는 Node-Red를 실행중인 cmd에서도 확인이 가능하다.   
 
 
