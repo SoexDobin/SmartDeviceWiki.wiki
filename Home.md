@@ -563,6 +563,9 @@ void initWiFi() {
 #### 실습과정6. 결과 값 확인
 ![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/e7cfd114-4e6b-4d86-97a4-cc9512f60c07)
 
+![image](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/b9a3acad-11b0-4abe-9fa6-ba13172962f5)
+* Debug노드의 과저오 확인해주자.
+
 
 
 
