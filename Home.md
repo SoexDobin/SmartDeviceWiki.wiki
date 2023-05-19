@@ -656,5 +656,20 @@ void initWiFi() {
 
 # 🐝스마트디바이스 실습 12주차
 
-## MQTT(Message Queuing Telemetry Transport) : 경량의 발행-구독(Publish-Subscribe) 메시징 프로토콜
+## URI URL의 이해
+#### URI (Uniform Resource Identifier) : 리소스를 식별하는 고유한 주소를 나타내는 개념
+* URI는 다른 리소스에 대한 식별자로 사용될 수 있음
+* URI는 다음과 같은 형식으로 표현 : ``` scheme://authority/path?query ```
+#### URL (Uniform Resource Locator): 리소스의 위치를 나타내는 형태의 URI
+* URL은 특정 프로토콜을 사용하여 리소스에 접근할 수 있는 주소를 나타냄
+* ```http://www.example.com/index.html```은 HTTP 프로토콜을 사용하여 ```www.example.com``` 서버의 ```index.html``` 파일에 접근하는 URL입니다.
+
+## MQTT(Message Queuing Telemetry Transport) : (경량의 발행-구독) 메시징 프로토콜 특징
+1. 경량성 : MQTT는 작은 패킷 크기를 가지고 있으며, 대역폭 제약이 있는 환경에서도 효율적으로 동작합니다.
+2. 발행-구독 모델 :  MQTT는 작은 패킷 크기를 가지고 있으며, 대역폭 제약이 있는 환경에서도 효율적으로 동작합니다.
+3. 유연성 : 실시간 푸시 알림, IoT(M2M) 통신, 센서 데이터 전송 등 다양한 용도에 적합합니다.
+4. 내결함성 : 클라이언트가 네트워크 연결이 끊어졌다가 다시 연결되면, 브로커는 누락된 메시지를 보관하고 클라이언트가 다시 연결되었을 때 메시지를 전달합니다.
+
+
+MQTT주 강점은 적은 대역폭과 불안정한 네트워크 속에서도 정보를 잃지 않는 점이다. 동작 가능한 유연성이 매력적인 것이 눈에 많이 띄는 것 같다.   
 
