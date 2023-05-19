@@ -648,4 +648,13 @@ void initWiFi() {
    - Node-Red에서의 결과 화면을 보기위해 DashBoard기능과 Debug 노드를 활용하는 법을 배웠다.
    - Debug 노드는 Node-Red를 실행중인 cmd에서도 확인이 가능하다.   
 
+<br>
+
+---
+
+<br>
+
+# 🐝스마트디바이스 실습 12주차
+
+## MQTT(Message Queuing Telemetry Transport) : 경량의 발행-구독(Publish-Subscribe) 메시징 프로토콜
 
