@@ -691,6 +691,68 @@ void initWiFi() {
 ### 실습 유의점
 * hivemq의 MQTT Broker는 포트번호 1883을 유지한다. (윈도우 마소는 8883)
 
+## 실습 MQTT와 DHT11 온도 습도 내용 출력하기
+```c++
+#include <EspMQTTClient.h> // PubSubclient 라이브러리를 포함한 ESP32 MQTT Client 라이브러리
+#include <DHT.h> //DHT11 라이브러리
+#define DHTTYPE DHT11 // DHT 센서 타입 정의
+
+DHT dht(23, DHTTYPE); //DHT 설정 dht( 핀, DHT 종류)
+
+float temp1,humid1;
+char temp[10]; // temp, humid 를 문자열로 합쳐서 전송하기 위한 변수 정의
+char humid[10];
+
+EspMQTTClient client(
+" /// ", // 와이파이 SSID
+" /// ", // 와이파이 PW
+"mqtt-dashboard.com", // hivemq MQTT Broker 서버 IP
+" /// ", // 클라이언트 이름
+1883 // hivemq MQTT 포트번호
+);
+
+void setup()
+{
+Serial.begin(115200);
+dht.begin();
+client.enableDebuggingMessages(); // 직렬 출력으로 보낸 디버깅 메시지 사용
+client.enableLastWillMessage("smartDeviceTopic/temp", "I am going offline");
+}
+void onConnectionEstablished(){
+}
+void loop() {
+client.loop();
+tempa = dht.readTemperature(); // 온도를 읽어서 tem에 저장
+humida = dht.readHumidity(); // 습도를 읽어서 hum에 저장
+sprintf(temp, "%.2f" ,dht.readTemperature()); // 소수점 값 과 함께 출력
+sprintf(humid, "%.2f" ,dht.readHumidity());
+
+Serial.print(F("Humidity : "));
+Serial.println(humida);
+Serial.print(F("Temperature : "));
+Serial.println(tempa);
+
+client.publish("smartDevice/temp", temp); // mqtt 메세지
+client.publish("smartDevice/humid", humid); // mqtt 메세지
+delay(15000);
+}
+```
+
+## [실습 결과]
+#### MQTT 메세지 대시보드 확인   
+![화면 캡처 2023-05-19 163625](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/2067476c-3071-4bec-99c0-3b8ac08bc0ed)
+
+#### 시리얼 모니터 MQTT 출력 확인
+![화면 캡처 2023-05-19 163729](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/7314ddab-bbfc-4f61-b729-3a44084c532c)
+
+
+* **문제 직면과 해결 과정**
+1. 내 로컬 서버와 MQTT가 연결이 되지 않아 DHT11의 온도&습도 값이 출력되지않음.   
+**해결 과정**   
+  - 네트워크의 주파수와 대역폭에 따라 MQTT 연결이 불안정 하게 바뀌는 현상을 확인.
+  - 기존 공유 네트워크와 IOS네트워크가 아닌 평소에도 호환성이 좋은 안드로이드 핫스팟을 통해 연결
+  - 연결이 완벽하진 않지만 시리얼 모니터와 MQTT대시보드에서 출력되는 것을 확인
+
 ### 마무리
 * MQTT주 강점은 적은 대역폭과 불안정한 네트워크 속에서도 정보를 잃지 않는 점이다. 동작 가능한 유연성이 매력적인 것이 눈에 많이 띄는 것 같다.   
 
