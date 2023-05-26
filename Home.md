@@ -831,3 +831,9 @@ delay(3000);
   - 아두이노 쪽과 hivemq 설정을 먼저 확인하여 아두이노 코드와 esp32문제가 아닌것을 먼저 확인했다.
   - Node-Red에서 문제가있다 확신해 여러 작업 중 버전에따라 차이가 있을 수 있다는 점을 확인함 **[도움을 받은 사이트](https://community.hivemq.com/t/node-red-connecting-to-hive-mq/1603/3)**
   - 현재버전은 릴리즈 버전인 20.XX.XX 버전이었으므로 안전성이 높은 LTS 버전인 18.XX.XX으로 Node.js와 Node-Red를 재설치 하여 해결했다.
+
+<br>
+
+---
+
+<br>
