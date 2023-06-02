@@ -1066,5 +1066,161 @@ void loop(){ }
 
 ### [실습3] 클라이언트 서버에서 버튼 제어를 통한 LED ON/OFF
 ```c++
+#include <WiFi.h>
+#define gpio23LEDPin 23 
+#define gpio22LEDPin 22 
+const char* ssid = "Hello"; 
+const char* password = "05190519";
+int gpio23Value; 
+int gpio22Value;
+WiFiServer espServer(80);
+String request;
+void setup() 
+{
+  Serial.begin(115200);
+  
+  pinMode(gpio23LEDPin, OUTPUT);
+  pinMode(gpio22LEDPin, OUTPUT);
+ 
+  digitalWrite(gpio23LEDPin, LOW);
+  digitalWrite(gpio22LEDPin, LOW);
+  
+  Serial.print("\n");
+  Serial.print("Connecting to: ");
+  Serial.println(ssid);
+  WiFi.mode(WIFI_STA); 
+  WiFi.begin(ssid, password); 
+  while(WiFi.status() != WL_CONNECTED)
+  {
+    Serial.print("*");
+    delay(100);
+  }
+  Serial.print("Connected to Wi-Fi: "); Serial.println(WiFi.SSID()); // Serial.print("\n");
+  delay(3000);
 
+  Serial.println("Starting ESP32 Web Server");
+  espServer.begin(); 
+  Serial.println("ESP32 Web Server Started"); // Serial.print("\n");
+
+  Serial.print("The URL of ESP32 Web Server is: ");
+  Serial.print("http://"); Serial.println(WiFi.localIP()); // Serial.print("\n");
+
+  Serial.println("Use the above URL in your Browser to access ESP32 Web Server\n");
+}
+void loop()
+{
+  WiFiClient client = espServer.available(); 
+  if(!client)
+  {
+    Serial.println("Find Connectting");
+    return;
+  }
+  Serial.println("New Client!!!");
+  boolean currentLineIsBlank = true;
+  while (client.connected())
+  {
+    if (client.available())
+    {
+      char c = client.read();
+      request += c;
+      Serial.write(c);
+      if (c == '\n' && currentLineIsBlank)
+      {
+        if (request.indexOf("/GPIO23ON") != -1) 
+        {
+          Serial.println("GPIO23 LED is ON");
+          digitalWrite(gpio23LEDPin, HIGH);
+          gpio23Value = HIGH;
+        } 
+        if (request.indexOf("/GPIO23OFF") != -1)
+        {
+          Serial.println("GPIO23 LED is OFF");
+          digitalWrite(gpio23LEDPin, LOW);
+          gpio23Value = LOW;
+        }
+        if (request.indexOf("/GPIO22ON") != -1) 
+        {
+          Serial.println("GPIO22 LED is ON");
+          digitalWrite(gpio22LEDPin, HIGH);
+          gpio22Value = HIGH;
+        } 
+        if (request.indexOf("/GPIO22OFF") != -1)
+        {
+          Serial.println("GPIO22 LED is OFF");
+          digitalWrite(gpio22LEDPin, LOW);
+          gpio22Value = LOW;
+        }
+      
+        client.println("HTTP/1.1 200 OK");
+        client.println("Content-Type: text/html");
+        client.println("Connection: close");
+        client.println(); 
+        client.println("<!DOCTYPE HTML>");
+        client.println("<html>");
+        
+        client.println("<head>");
+        client.println("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">");
+        client.println("<link rel=\"icon\" href=\"data:,\">");
+        
+        client.println("<style>");
+        
+        client.println("html { font-family: Courier New; display: inline-block; margin: 0px auto; text-align: center;}");
+        client.println(".button {border: none; color: white; padding: 10px 20px; text-align: center;");
+        client.println("text-decoration: none; font-size: 25px; margin: 2px; cursor: pointer;}");
+        client.println(".button1 {background-color: #FF0000;}");
+        client.println(".button2 {background-color: #00FF00;}");
+        client.println("</style>");
+        client.println("</head>");
+        client.println("<body>");
+        client.println("<h2>Switch LED ESP32 Web Server</h2>");
+        
+        if(gpio23Value == LOW) 
+        {
+          client.println("<p>GPIO23 LED Status: OFF</p>");
+          client.print("<p><a href=\"/GPIO23ON\"><button class=\"button button1\">Click to turn ON</button></a></p>");  
+        } 
+        else 
+        {
+          client.println("<p>GPIO23 LED Status: ON</p>");
+          client.print("<p><a href=\"/GPIO23OFF\"><button class=\"button button2\">Click to turn OFF</button></a></p>"); 
+        }
+        
+        if(gpio22Value == LOW) 
+        {
+          client.println("<p>GPIO22 LED Status: OFF</p>");
+          client.print("<p><a href=\"/GPIO22ON\"><button class=\"button button1\">Click to turn ON</button></a></p>");  
+        } 
+        else 
+        {
+          client.println("<p>GPIO22 LED Status: ON</p>");
+          client.print("<p><a href=\"/GPIO22OFF\"><button class=\"button button2\">Click to turn OFF</button></a></p>");  
+        }
+        
+        client.println("</body>");
+        client.println("</html>");
+        
+        break;  
+      }
+      if(c == '\n')
+      {
+        currentLineIsBlank = true;
+      }
+      else if(c != '\r')
+      {
+       currentLineIsBlank = false;
+      }
+    }
+  }
+ 
+  delay(1);
+  request = "";
+  //client.flush();
+  client.stop();
+  Serial.println("Client disconnected");
+  Serial.print("\n");
+}
 ```
+* **[실습3 결과 영상 보러가기](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/868c00ef-659f-4669-a92a-ea2e55a78cea)**
+
+
+
