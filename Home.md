@@ -1063,3 +1063,8 @@ void loop(){ }
 
 # [실습2 결과]
 ![실습2결과](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/a750959d-42dd-455c-8b79-fbe03fc9167f)
+
+### [실습3] 클라이언트 서버에서 버튼 제어를 통한 LED ON/OFF
+```c++
+
+```
