@@ -930,8 +930,13 @@ void loop(){
 ```
 
 # [실습1 결과]
+* 시리얼 모니터로 생성된 서버 ip값과 연결 확인    
+![실습1 시리얼모니터](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/43b438a0-b0ae-4c16-8895-9f01c8f729da)
 
-### [실습1] 웹서버를 꾸미고 실습과정1을 출력
+* 출력 화면    
+![실습1결과](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/520e225a-bdec-4905-9b26-a8c93a944755)
+
+### [실습2] 웹서버를 꾸미고 실습과정1을 출력
 ```c++
 
 ```
