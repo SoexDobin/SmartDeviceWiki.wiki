@@ -1060,3 +1060,6 @@ void setup(){ // 서버 구동 코드
 
 void loop(){ }
 ```
+
+# [실습2 결과]
+![실습2결과](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/a750959d-42dd-455c-8b79-fbe03fc9167f)
