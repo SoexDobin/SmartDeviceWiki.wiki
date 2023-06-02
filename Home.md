@@ -869,8 +869,8 @@ uint8_t DHTPin = 13;
 DHT dht(DHTPin, DHTTYPE); 
 float Temperature;
 float Humidity;
-const char* ssid = "Galaxy Note98205"; 
-const char* password = "12345678a";
+const char* ssid = " /// "; 
+const char* password = " /// ";
 WiFiServer server(80);
 String header;
 void setup() {
@@ -938,5 +938,125 @@ void loop(){
 
 ### [실습2] 웹서버를 꾸미고 실습과정1을 출력
 ```c++
+#include "WiFi.h"
+#include "ESPAsyncWebSrv.h"
+#include <DHT.h>
+const char* ssid = " /// ";
+const char* password = " /// ";
+#define DHTPIN 13 
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+AsyncWebServer server(80);
+String readDHTTemperature() {
+  float t = dht.readTemperature();
+  if (isnan(t)) {    
+    Serial.println("Failed to read from DHT sensor!");
+    return "--";
+  }
+  else {
+    Serial.println(t);
+    return String(t);
+  }
+}
+String readDHTHumidity() {
+  float h = dht.readHumidity();
+  if (isnan(h)) {
+    Serial.println("Failed to read from DHT sensor!");
+    return "--";
+  }
+  else {
+    Serial.println(h);
+    return String(h);
+  }
+}
+const char index_html[] PROGMEM = R"rawliteral(
+<!DOCTYPE HTML><html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+  <style> // css 적용 전 기본 값 초기화
+    html {
+     font-family: Arial;
+     display: inline-block;
+     margin: 0px auto;
+     text-align: center;
+    }
+    h2 { font-size: 3.0rem; }
+    p { font-size: 3.0rem; }
+    .units { font-size: 1.2rem; }
+    .dht-labels{
+      font-size: 1.5rem;
+      vertical-align:middle;
+      padding-bottom: 15px;
+    }
+  </style>
+</head>
+<body style="background-color:#FFE4C4;"> // 주 페이지 작성
+  <h2 style="background-color:#FF8C00;color:#FFFFFF";">Add Details For ESP32 DHT Server</h2>
+  <p style="background-color:	#FFFACD;>
+    <span class="dht-labels"><i class="fa fa-thermometer-three-quarters" aria-hidden="true" style="color:#DC143C"></i> Temp : </span> 
+    <span id="temperature">%TEMPERATURE%</span>
+    <sup class="font">&#186;C</sup>
+  </p>
+  <p style="background-color:	#FFFACD;>
+    <span class="dht-labels"><i class="fa fa-bath" aria-hidden="true" style="color:#1E90FF"></i> Humid : </span>
+    <span id="humidity">%HUMIDITY%</span>
+    <sup class="font">&percnt;</sup>
+  </p>
+</body>
+<script> // DHT 서버통신으로 온도, 습도 가져오기 위한 스크립트 작성
+setInterval(function ( ) {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      document.getElementById("temperature").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "/temperature", true);
+  xhttp.send();
+}, 10000 ) ;
+setInterval(function ( ) {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      document.getElementById("humidity").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "/humidity", true);
+  xhttp.send();
+}, 10000 ) ;
+</script>
+</html>)rawliteral";
+String processor(const String& var){
+  if(var == "TEMPERATURE"){
+    return readDHTTemperature();
+  }
+  else if(var == "HUMIDITY"){
+    return readDHTHumidity();
+  }
+  return String();
+}
+void setup(){ // 서버 구동 코드
+  Serial.begin(115200);
+  dht.begin();
+  
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Connecting to WiFi..");
+  }
+  Serial.println(WiFi.localIP());
+  server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
+    request->send_P(200, "text/html", index_html, processor);
+  });
+  server.on("/temperature", HTTP_GET, [](AsyncWebServerRequest *request){
+    request->send_P(200, "text/plain", readDHTTemperature().c_str());
+  });
+  server.on("/humidity", HTTP_GET, [](AsyncWebServerRequest *request){
+    request->send_P(200, "text/plain", readDHTHumidity().c_str());
+  });
+  server.begin();
+}
 
+void loop(){ }
 ```
