@@ -1284,6 +1284,10 @@ void loop()
 
 # 🐝스마트디바이스 실습 15주차
 
+### 실습 참고 사이트
+* [ts 15주차 정리내용](https://yejin0509.github.io//2023-06-07-week15/)
+* [전체적인 AWS를 통한 운영과 인증방법](https://velog.io/@cheesam31/ESP32-with-AWS-IoT-2-)
+
 ### 실습 유의점
 * AWS 인증서 잘 유지하기 뒤에 보안인증용 헤더에서 사용해야 할게 많다.
 ![AWS인증키](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/af3edbd5-02ce-4320-9003-3545375fe061)
