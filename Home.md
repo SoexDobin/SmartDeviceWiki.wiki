@@ -1299,7 +1299,7 @@ void loop()
 
 const char WIFI_SSID[] = "Hello";
 const char WIFI_PASSWORD[] = "05190519";
-const char AWS_IOT_ENDPOINT[] = "a1aetcnc7ydq2n-ats.iot.ap-southeast-2.amazonaws.com";  //amazon endpoint
+const char AWS_IOT_ENDPOINT[] = "엔드포인트 주소 가져오기";  //amazon endpoint
 
 // Amazon Root CA 1
 static const char AWS_CERT_CA[] PROGMEM = R"EOF(
