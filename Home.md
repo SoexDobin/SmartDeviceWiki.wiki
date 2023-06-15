@@ -1285,7 +1285,7 @@ void loop()
 # 🐝스마트디바이스 실습 15주차
 
 ### 실습 유의점
-* AWS 인증서 잘 유지하기 뒤에 보안헤더에서 사용해야 할게 많다.
+* AWS 인증서 잘 유지하기 뒤에 보안인증용 헤더에서 사용해야 할게 많다.
 ![AWS인증키](https://github.com/SoexDobin/SmartDeviceWiki/assets/56966606/af3edbd5-02ce-4320-9003-3545375fe061)
 
 ### [실습1] AWS와 아두이노 연결 
@@ -1410,3 +1410,114 @@ void loop() {
 }
 ```
 
+### [실습2] AWS와 아두이노 DHT11연결 
+```c++
+#include "secret.h"
+#include <WiFiClientSecure.h>
+#include <MQTTClient.h>
+#include <ArduinoJson.h>
+#include <Adafruit_Sensor.h>
+#include <DHT.h>
+#include <WiFi.h>
+
+// AWS IoT 설정
+#define AWS_IOT_PUBLISH_TOPIC   "smartDevice/pub"
+#define AWS_IOT_SUBSCRIBE_TOPIC "smartDevice/sub"
+
+// DHT11 센서 설정
+#define DHT_PIN 23       // DHT11 데이터 핀
+#define DHT_TYPE DHT11  // DHT11 센서
+
+WiFiClientSecure net = WiFiClientSecure();
+MQTTClient client = MQTTClient(256);
+
+DHT dht(DHT_PIN, DHT_TYPE);
+
+void connectAWS()
+{
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  Serial.println("Connecting to Wi-Fi");
+
+  while (WiFi.status() != WL_CONNECTED){
+    delay(500);
+    Serial.print(".");
+  }
+
+  // Configure WiFiClientSecure to use the AWS IoT device credentials
+  net.setCACert(AWS_CERT_CA);
+  net.setCertificate(AWS_CERT_CRT);
+  net.setPrivateKey(AWS_CERT_PRIVATE);
+
+  // Connect to the MQTT broker on the AWS endpoint we defined earlier
+  client.begin(AWS_IOT_ENDPOINT, 8883, net);
+
+  // Create a message handler
+  client.onMessage(messageHandler);
+
+  Serial.print("Connecting to AWS IoT");
+
+  while (!client.connect(THINGNAME)) {
+    Serial.print(".");
+    delay(100);
+  }
+
+  if(!client.connected()){
+    Serial.println("AWS IoT Timeout!");
+    return;
+  }
+
+  // Subscribe to a topic
+  client.subscribe(AWS_IOT_SUBSCRIBE_TOPIC);
+
+  Serial.println("AWS IoT Connected!");
+}
+
+void publishMessage(float temperature, float humidity)
+{
+  StaticJsonDocument<200> doc;
+  doc["temperature"] = temperature;
+  doc["humidity"] = humidity;
+  char jsonBuffer[512];
+  serializeJson(doc, jsonBuffer);
+
+  client.publish(AWS_IOT_PUBLISH_TOPIC, jsonBuffer);
+}
+
+void messageHandler(String &topic, String &payload) {
+  Serial.println("incoming: " + topic + " - " + payload);
+}
+
+void setup() {
+  Serial.begin(9600);
+  connectAWS();
+  dht.begin();
+}
+
+void loop() {
+  // 온습도 데이터 읽기
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+  Serial.println(temperature);
+  Serial.println(humidity);
+  // 유효한 값인지 확인
+  // if (isnan(temperature) || isnan(humidity)) {
+  //   Serial.println("Failed to read from DHT sensor!");
+  //   return;
+  // }
+
+  // 온습도 데이터를 AWS IoT에 전송
+  publishMessage(temperature, humidity);
+
+  // AWS IoT 클라이언트 루프
+  client.loop();
+
+  delay(1000);
+}
+```
+
+* **문제 직면과 해결 과정**
+1. 실습2, 실습3 에서 html,css,javascript 코드를 지원하는 라이브러리를 찾아 적용하고 스크립트 코드 작성에서 막혀 접근하기 어려웠다.    
+**해결 과정**   
+  - 이전 지인을 통해 라이브러리 종류를 추천 받아 http 통신관련 오픈소스 예제 있는 것을 사용하여 내 코드에 맞게 적용하여 사용하는 법을 적용했다.
