@@ -1283,3 +1283,179 @@ void loop()
 <br>
 
 # 🐝스마트디바이스 실습 15주차
+
+```c++
+#include <pgmspace.h>
+
+#define SECRET
+#define THINGNAME "ESP32"
+
+const char WIFI_SSID[] = "Hello";
+const char WIFI_PASSWORD[] = "05190519";
+const char AWS_IOT_ENDPOINT[] = "a1aetcnc7ydq2n-ats.iot.ap-southeast-2.amazonaws.com";  //amazon endpoint
+
+// Amazon Root CA 1
+static const char AWS_CERT_CA[] PROGMEM = R"EOF(
+-----BEGIN CERTIFICATE-----
+MIIDQTCCAimgAwIBAgITBmyfz5m/jAo54vB4ikPmljZbyjANBgkqhkiG9w0BAQsF
+ADA5MQswCQYDVQQGEwJVUzEPMA0GA1UEChMGQW1hem9uMRkwFwYDVQQDExBBbWF6
+b24gUm9vdCBDQSAxMB4XDTE1MDUyNjAwMDAwMFoXDTM4MDExNzAwMDAwMFowOTEL
+MAkGA1UEBhMCVVMxDzANBgNVBAoTBkFtYXpvbjEZMBcGA1UEAxMQQW1hem9uIFJv
+b3QgQ0EgMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALJ4gHHKeNXj
+ca9HgFB0fW7Y14h29Jlo91ghYPl0hAEvrAIthtOgQ3pOsqTQNroBvo3bSMgHFzZM
+9O6II8c+6zf1tRn4SWiw3te5djgdYZ6k/oI2peVKVuRF4fn9tBb6dNqcmzU5L/qw
+IFAGbHrQgLKm+a/sRxmPUDgH3KKHOVj4utWp+UhnMJbulHheb4mjUcAwhmahRWa6
+VOujw5H5SNz/0egwLX0tdHA114gk957EWW67c4cX8jJGKLhD+rcdqsq08p8kDi1L
+93FcXmn/6pUCyziKrlA4b9v7LWIbxcceVOF34GfID5yHI9Y/QCB/IIDEgEw+OyQm
+jgSubJrIqg0CAwEAAaNCMEAwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMC
+AYYwHQYDVR0OBBYEFIQYzIU07LwMlJQuCFmcx7IQTgoIMA0GCSqGSIb3DQEBCwUA
+A4IBAQCY8jdaQZChGsV2USggNiMOruYou6r4lK5IpDB/G/wkjUu0yKGX9rbxenDI
+U5PMCCjjmCXPI6T53iHTfIUJrU6adTrCC2qJeHZERxhlbI1Bjjt/msv0tadQ1wUs
+N+gDS63pYaACbvXy8MWy7Vu33PqUXHeeE6V/Uq2V8viTO96LXFvKWlJbYK8U90vv
+o/ufQJVtMVT8QtPHRh8jrdkPSHCa2XV4cdFyQzR1bldZwgJcJmApzyMZFo6IQ6XU
+5MsI+yMRQ+hDKXJioaldXgjUkK642M4UwtBV8ob2xJNDd2ZhwLnoQdeXeGADbkpy
+rqXRfboQnoZsG4q5WTP468SQvvG5
+-----END CERTIFICATE-----
+)EOF";
+
+// Device Certificate
+static const char AWS_CERT_CRT[] PROGMEM = R"KEY(
+-----BEGIN CERTIFICATE-----
+MIIDWTCCAkGgAwIBAgIUarOqhJ/cEEbGL3Lv9kjzoZBbbTMwDQYJKoZIhvcNAQEL
+BQAwTTFLMEkGA1UECwxCQW1hem9uIFdlYiBTZXJ2aWNlcyBPPUFtYXpvbi5jb20g
+SW5jLiBMPVNlYXR0bGUgU1Q9V2FzaGluZ3RvbiBDPVVTMB4XDTIzMDYxNTA5MjQw
+NloXDTQ5MTIzMTIzNTk1OVowHjEcMBoGA1UEAwwTQVdTIElvVCBDZXJ0aWZpY2F0
+ZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMCUZSqX0DmI5ElXEo8W
+zqsox04OT/+a5VqTIll4pBRz2zpaHL2wE5e91zwusFm0+eM4PHhL0fNjFDZyecVk
+qeUE5nY2uDh15b/EPbZEOUAhRhaCU3nmX7LwP/gUB6Tsdf5laXyofSEAhWFk1Y71
+HioYzjuTY1F26dMFSCzD5TKJizBfQzsEw+cFekV4wWSpBqSmZahHAQfb6ptxPETR
+VpfLmgbAEGwgnr0GIoaqZ0kh8htoEPwOCOdGsNe0pdY/Mvmnn0lFj9wd+y9NzDGY
+AAdIlGBPKQQ67BXrNDeJoc99DuR5OIyPnP3aRLYhI3T4ShOG509BfK22NktnvW8E
+408CAwEAAaNgMF4wHwYDVR0jBBgwFoAUa36KNe+CcIw6SZU8tIdyCfjClpgwHQYD
+VR0OBBYEFMNjM1DyR0ZCOEyTtBUzWOzc3jyDMAwGA1UdEwEB/wQCMAAwDgYDVR0P
+AQH/BAQDAgeAMA0GCSqGSIb3DQEBCwUAA4IBAQCEOlTG7lnbEabaAms0Z+J1zEJW
+6Y+H4sh4Q59tFWfYRfbWCP/cKk0ar+jk62bV7gnLsCShF403jAaMvBYK67x3/74l
+oBGJVqFQid7gxmhpa5VxYI5PwfsEIvMaY/PMDyt0thD+FZmK3Qpsz5fqKPApvKW+
+dkgBZnFAD4BbXPKO3xD36smPAEcc/ttiidwjbbIlbu01WLb51d3gIP5oLfDXbHE0
+1QEzPELMPutzaVRdqzaK9q3vTRq6oL3/nCp0s9Y1kZF0+B8KQ2hfx58aAYD+CsVR
+u2iIFLG8Bz79moAIVvp/ovL5X7TKRkEWVZfzSiDTr4X4gpQxr4O7BZbccuP/
+-----END CERTIFICATE-----
+)KEY";
+
+// Device Private Key
+static const char AWS_CERT_PRIVATE[] PROGMEM = R"KEY(
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpQIBAAKCAQEAwJRlKpfQOYjkSVcSjxbOqyjHTg5P/5rlWpMiWXikFHPbOloc
+vbATl73XPC6wWbT54zg8eEvR82MUNnJ5xWSp5QTmdja4OHXlv8Q9tkQ5QCFGFoJT
+eeZfsvA/+BQHpOx1/mVpfKh9IQCFYWTVjvUeKhjOO5NjUXbp0wVILMPlMomLMF9D
+OwTD5wV6RXjBZKkGpKZlqEcBB9vqm3E8RNFWl8uaBsAQbCCevQYihqpnSSHyG2gQ
+/A4I50aw17Sl1j8y+aefSUWP3B37L03MMZgAB0iUYE8pBDrsFes0N4mhz30O5Hk4
+jI+c/dpEtiEjdPhKE4bnT0F8rbY2S2e9bwTjTwIDAQABAoIBAQCN9VXV3e76WnSd
+s3fUzqUt+nNgkKBb9RyYddleRtX81aKHEyIYmhD3TFO641fP6N5DppK8wndTiHe/
+4wbsgVXTopcYESIfTJk9kTVEhGoHYf++W/eY5j8pMnyVLH6uDji0fKET6UfD6hRo
+ROI/7WR896getnkB9jxK95vKk+UCKKZGPNfjDR9CL75/gz4h9Gp4IpD62tISVVP4
+wycPsVO43W4tjcfFKNW5IWL+00grZwvDeREvw1XsmuG3vVgSMtSZS3BHRuEBlM9v
+rd37meJpgV0fahJStjucEDG+IdfTYXOnmXLI+g5T8TkpqSbVXPEb3q7wyO1Me+ht
+mDlaKl0xAoGBAOZNxmd3TgUtGixfRar+JyLfcrBpWsgTeefT+jtWV/nlyCKuZeZL
+zr5hbV8x63EdxXS211fxbqTOAA0EdQRPZGt3jutrNyAZU6uuF7fHJx3/UndZiD0S
+ZXgqVlRpJjULBAgsXTC3UP0CeRlG4oVB1Ma95cIkL8CwYijwegK8/W2jAoGBANYR
+GJ6MvEv+W24JdhH0E1Osi4ePV9T3A69hnCl0ZCBZHAxs0U1/hTsOu4j8mV1MCi2I
+Ub6kv/CWzAcFb6RTvsZMoNbI5W44wpGHb6P1/QiiD4kB8tIk+lU56f1Uw/Ft8+WC
+Zwg7xHEVt/EpLZg4OiCLT4C37lCMRU4iV14IevZlAoGBANQOGPl76OLrPIZO0x83
+FWIOzNOSrnw7Mqw7itTIFAmNglIssrbyZlL18ncMx/VHrGBjWrUnIPGunG1gBT8K
+uzQYyggKmJ99soUJr90QCvyb85rhXYieP7/9e7ANgZilo/jCoKwSnwfYFxknI7v/
+eaPlhoDUQQPzZO69Phr3WYJxAoGAcpY6MHyzOpaQSIml+xxE0DB3i/vuDyCeh13f
+os0b37jza69AJpTRM3jCaCSWz7spY5Ap+bvkxpth4YxGY5c0cp+IJRDqxyJ4/D+c
+Qg8mAF4HpNY3Lcf/fGmA2Etsi6rIuJ0iG+UqVUJD8UKSln3al5sa1pMebV14p8d4
+LuypLYUCgYEAubAiow9R5TliFSRnWGp+wQWYFvz4hEPhwjlHzaw0jfbC3BUAkIIE
+8fao+uR3YmS+bgeDGC4wwKaKAPBFe5z8ycNLlAeD44AlSAyeAIGuCgZ+UHTcnQZl
+WpziQe9UdpZjj2EHC2Y+ozTfKm7b5tyjk+rYbLIl8aXmkpQhuEaJKbQ=
+-----END RSA PRIVATE KEY-----
+)KEY";
+```
+
+```c++
+#include "secret.h"
+#include <WiFiClientSecure.h>
+#include <MQTTClient.h>
+#include <ArduinoJson.h>
+#include "WiFi.h"
+
+// The MQTT topics that this device should publish/subscribe
+#define AWS_IOT_PUBLISH_TOPIC   "smartDevice/pub"
+#define AWS_IOT_SUBSCRIBE_TOPIC "smartDevice/sub"
+
+WiFiClientSecure net = WiFiClientSecure();
+MQTTClient client = MQTTClient(256);
+
+void connectAWS()
+{
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  Serial.println("Connecting to Wi-Fi");
+
+  while (WiFi.status() != WL_CONNECTED){
+    delay(500);
+    Serial.print(".");
+  }
+
+  // Configure WiFiClientSecure to use the AWS IoT device credentials
+  net.setCACert(AWS_CERT_CA);
+  net.setCertificate(AWS_CERT_CRT);
+  net.setPrivateKey(AWS_CERT_PRIVATE);
+
+  // Connect to the MQTT broker on the AWS endpoint we defined earlier
+  client.begin(AWS_IOT_ENDPOINT, 8883, net);
+
+  // Create a message handler
+  client.onMessage(messageHandler);
+
+  Serial.print("Connecting to AWS IOT");
+
+  while (!client.connect(THINGNAME)) {
+    Serial.print(".");
+    delay(100);
+  }
+
+  if(!client.connected()){
+    Serial.println("AWS IoT Timeout!");
+    return;
+  }
+
+  // Subscribe to a topic
+  client.subscribe(AWS_IOT_SUBSCRIBE_TOPIC);
+
+  Serial.println("AWS IoT Connected!");
+}
+
+void publishMessage()
+{
+  StaticJsonDocument<200> doc;
+  doc["time"] = millis();
+  doc["sensor_a0"] = analogRead(0);
+  char jsonBuffer[512];
+  serializeJson(doc, jsonBuffer); // print to client
+
+  client.publish(AWS_IOT_PUBLISH_TOPIC, jsonBuffer);
+}
+
+void messageHandler(String &topic, String &payload) {
+  Serial.println("incoming: " + topic + " - " + payload);
+
+//  StaticJsonDocument<200> doc;
+//  deserializeJson(doc, payload);
+//  const char* message = doc["message"];
+}
+
+void setup() {
+  Serial.begin(9600);
+  connectAWS();
+}
+
+void loop() {
+  publishMessage();
+  client.loop();
+  delay(1000);
+}
+```
